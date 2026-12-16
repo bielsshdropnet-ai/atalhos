@@ -28,6 +28,10 @@ h2{margin:0;font-size:22px}.sub{color:var(--muted);font-size:13px;margin-top:3px
 .note{margin-top:18px;background:#fff8e8;border:1px solid #f3dfad;border-radius:11px;padding:12px 14px;color:#75551a;font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{position:static}.program-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}.stats{width:100%;margin:0}.content{padding:15px}.content-head{display:block}}
+.cards{align-items:stretch}.group{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:14px 0 0;font-size:15px;color:var(--c);border-bottom:2px solid var(--c);padding-bottom:6px}.group em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted)}.gicon{width:28px;text-align:center}
+.item{display:flex;gap:12px;border-left:4px solid var(--c);transition:box-shadow .15s}.item:hover{box-shadow:0 6px 18px #17203318}.ico{width:46px;height:46px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#eef3fa;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c)}.body{flex:1;min-width:0;display:flex;flex-direction:column}.item h4{margin:0 0 3px;font-size:15px}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin-top:auto}.key{font-size:14px;font-weight:700;padding:4px 9px;overflow-wrap:anywhere}.plus{color:#98a2b3}.keys{min-width:0}.keys.hide{cursor:pointer;position:relative}.keys.hide>*{visibility:hidden}.keys.hide:after{content:"👆 Toque para ver";position:absolute;left:0;bottom:3px;white-space:nowrap;font-size:13px;color:var(--blue);font-weight:700}.keys.hide{min-width:130px}
+#train[aria-pressed=true]{background:var(--blue);color:#fff}
 </style>
 </head>
 <body>
@@ -35,13 +39,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <div class="top"><div class="logo">⌘</div><div>CENTRAL DE COMANDOS</div></div>
   <h1>Atalhos, comandos e funções.<br>Em um só lugar.</h1>
   <p class="intro">Consulte atalhos de teclado, ferramentas e funções do Microsoft Office e do LibreOffice. Pesquise, filtre e copie os comandos.</p>
-  <div class="search"><input id="search" type="search" placeholder="Pesquise: negrito, salvar, Ctrl + C, SOMA..." aria-label="Pesquisar comandos"><button id="searchBtn">Pesquisar</button></div>
+  <div class="search"><input id="search" type="search" placeholder="🔍 Pesquise: negrito, salvar, SOMA..." aria-label="Pesquisar comandos"><button id="searchBtn">Pesquisar</button></div>
 </header>
 <main>
   <div class="toolbar">
     <select id="suite" aria-label="Pacote"><option value="all">Todos os pacotes</option><option value="Microsoft Office">Microsoft Office</option><option value="LibreOffice">LibreOffice</option></select>
     <select id="kind" aria-label="Tipo de conteúdo"><option value="all">Todos os tipos</option><option value="Atalho">Atalhos</option><option value="Função">Funções e ferramentas</option></select>
-    <button class="clear" id="clear">Limpar filtros</button>
+    <button class="clear" id="clear">🧹 Limpar filtros</button>
+    <button class="clear" id="train" aria-pressed="false">🎓 Modo treino</button>
     <span class="stats" id="stats" aria-live="polite"></span>
   </div>
   <div class="layout">
@@ -50,7 +55,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <div class="content-head"><div><h2 id="heading">Todos os programas</h2><div class="sub" id="description">Selecione um programa ou pesquise no catálogo.</div></div></div>
       <div class="chips" id="categories"></div>
       <div class="cards" id="results"></div>
-      <div class="note"><strong>Observação:</strong> os atalhos podem variar conforme a versão, o sistema operacional, o idioma e as configurações do programa. Este catálogo inicial pode ser ampliado com novos comandos e funções.</div>
+      <div class="note"><strong>Observação:</strong> os atalhos do Microsoft Office são os da versão em português para Windows; os do LibreOffice seguem o padrão do programa. Eles podem variar conforme a versão, o sistema operacional, o idioma e as configurações do programa. Este catálogo inicial pode ser ampliado com novos comandos e funções.</div>
     </section>
   </div>
 </main>
@@ -70,22 +75,22 @@ const programs=[
  {id:"math",name:"Math",suite:"LibreOffice",icon:"M",desc:"Editor de fórmulas"}
 ];
 const data=[
-["word","Atalho","Geral","Salvar documento","Ctrl + S","Salva as alterações no documento."],
+["word","Atalho","Geral","Salvar documento","Ctrl + B","Salva as alterações no documento."],
 ["word","Atalho","Geral","Copiar","Ctrl + C","Copia o texto ou objeto selecionado."],
 ["word","Atalho","Geral","Colar","Ctrl + V","Cola o conteúdo da área de transferência."],
 ["word","Atalho","Geral","Recortar","Ctrl + X","Remove a seleção e a coloca na área de transferência."],
 ["word","Atalho","Geral","Desfazer","Ctrl + Z","Desfaz a última ação."],
-["word","Atalho","Geral","Refazer","Ctrl + Y","Refaz a ação desfeita."],
-["word","Atalho","Geral","Selecionar tudo","Ctrl + A","Seleciona todo o conteúdo do documento."],
+["word","Atalho","Geral","Refazer","Ctrl + R","Refaz a ação desfeita."],
+["word","Atalho","Geral","Selecionar tudo","Ctrl + T","Seleciona todo o conteúdo do documento."],
 ["word","Atalho","Geral","Imprimir","Ctrl + P","Abre as opções de impressão."],
-["word","Atalho","Geral","Localizar","Ctrl + F","Localiza palavras ou trechos no documento."],
-["word","Atalho","Geral","Substituir","Ctrl + H","Localiza e substitui texto."],
-["word","Atalho","Formatação","Negrito","Ctrl + B","Aplica ou remove negrito."],
+["word","Atalho","Geral","Localizar","Ctrl + L","Localiza palavras ou trechos no documento."],
+["word","Atalho","Geral","Substituir","Ctrl + U","Localiza e substitui texto."],
+["word","Atalho","Formatação","Negrito","Ctrl + N","Aplica ou remove negrito."],
 ["word","Atalho","Formatação","Itálico","Ctrl + I","Aplica ou remove itálico."],
-["word","Atalho","Formatação","Sublinhado","Ctrl + U","Aplica ou remove sublinhado."],
-["word","Atalho","Parágrafo","Alinhar à esquerda","Ctrl + L","Alinha o parágrafo à esquerda."],
+["word","Atalho","Formatação","Sublinhado","Ctrl + S","Aplica ou remove sublinhado."],
+["word","Atalho","Parágrafo","Alinhar à esquerda","Ctrl + Q","Alinha o parágrafo à esquerda."],
 ["word","Atalho","Parágrafo","Centralizar","Ctrl + E","Centraliza o parágrafo."],
-["word","Atalho","Parágrafo","Alinhar à direita","Ctrl + R","Alinha o parágrafo à direita."],
+["word","Atalho","Parágrafo","Alinhar à direita","Ctrl + G","Alinha o parágrafo à direita."],
 ["word","Atalho","Parágrafo","Justificar","Ctrl + J","Alinha o texto às margens esquerda e direita."],
 ["word","Atalho","Parágrafo","Espaçamento simples","Ctrl + 1","Define espaçamento simples entre linhas."],
 ["word","Atalho","Parágrafo","Espaçamento duplo","Ctrl + 2","Define espaçamento duplo entre linhas."],
@@ -93,7 +98,7 @@ const data=[
 ["word","Atalho","Navegação","Fim do documento","Ctrl + End","Move o cursor para o final do documento."],
 ["word","Atalho","Inserção","Quebra de página","Ctrl + Enter","Insere uma quebra de página."],
 ["word","Atalho","Inserção","Hiperlink","Ctrl + K","Abre a janela para inserir um link."],
-["excel","Atalho","Geral","Salvar pasta de trabalho","Ctrl + S","Salva a pasta de trabalho."],
+["excel","Atalho","Geral","Salvar pasta de trabalho","Ctrl + B","Salva a pasta de trabalho."],
 ["excel","Atalho","Geral","Copiar","Ctrl + C","Copia células ou conteúdo selecionado."],
 ["excel","Atalho","Geral","Colar","Ctrl + V","Cola células ou conteúdo."],
 ["excel","Atalho","Geral","Desfazer","Ctrl + Z","Desfaz a última ação."],
@@ -117,7 +122,7 @@ const data=[
 ["powerpoint","Atalho","Apresentação","Iniciar apresentação","F5","Inicia a apresentação desde o primeiro slide."],
 ["powerpoint","Atalho","Apresentação","Apresentar do slide atual","Shift + F5","Inicia a apresentação do slide atual."],
 ["powerpoint","Atalho","Slides","Novo slide","Ctrl + M","Insere um novo slide."],
-["powerpoint","Atalho","Geral","Salvar","Ctrl + S","Salva a apresentação."],
+["powerpoint","Atalho","Geral","Salvar","Ctrl + B","Salva a apresentação."],
 ["powerpoint","Atalho","Geral","Duplicar objeto ou slide","Ctrl + D","Duplica a seleção."],
 ["powerpoint","Atalho","Apresentação","Encerrar apresentação","Esc","Sai do modo de apresentação."],
 ["outlook","Atalho","E-mail","Novo e-mail","Ctrl + N","Cria uma nova mensagem na janela principal."],
@@ -147,11 +152,16 @@ const data=[
 ["draw","Função","Desenho","Formas","Formas e linhas","Cria diagramas, fluxogramas e ilustrações."],
 ["math","Função","Equações","Fórmulas matemáticas","Editor de fórmulas","Permite construir expressões e equações matemáticas."]
 ];
-let active="all",category="all";
+const icons={"Salvar":"💾","Copiar":"📋","Colar":"📌","Recortar":"✂️","Desfazer":"↩️","Refazer":"↪️","Selecionar tudo":"🔲","Imprimir":"🖨️","Localizar":"🔍","Substituir":"🔁","Negrito":"𝐁","Itálico":"𝐼","Sublinhado":"U̲","Alinhar à esquerda":"⬅️","Centralizar":"↔️","Alinhar à direita":"➡️","Justificar":"☰","Espaçamento":"↕️","Início do documento":"⏫","Fim do documento":"⏬","Quebra de página":"📄","Hiperlink":"🔗","início da linha":"⏮️","Ir para A1":"🏠","Última célula":"🏁","Editar célula":"✏️","data":"📅","hora":"🕒","AutoSoma":"➕","Formatar células":"🎨","Criar tabela":"▦","SOMA":"➕","MÉDIA":"📊","MÁXIMO":"🔼","MÍNIMO":"🔽","CONT.NÚM":"🔢","CONT.SE":"🧮","SE":"🔀","PROCV":"🔎","Iniciar apresentação":"▶️","slide atual":"⏯️","Novo slide":"🆕","Duplicar":"🧬","Encerrar":"⏹️","Novo e-mail":"✉️","Enviar":"📤","Inserir linha":"➕","Tabelas":"🗃️","Consultas":"❓","Formas":"🔷","Fórmulas matemáticas":"√"};
+const catIcons={"Geral":"⭐","Formatação":"🎨","Parágrafo":"¶","Navegação":"🧭","Inserção":"📎","Células":"▦","Dados":"🗂️","Fórmulas":"ƒx","Apresentação":"🎬","Slides":"🖼️","E-mail":"✉️","Banco de dados":"🗄️","Desenho":"✏️","Equações":"√"};
+const colors={word:"#2b579a",excel:"#217346",powerpoint:"#c43e1c",outlook:"#0f6cbd",access:"#a4373a",writer:"#1565c0",calc:"#2e7d32",impress:"#b45309",base:"#7b3f98",draw:"#a16207",math:"#475569"};
+const exact=Object.keys(icons).sort((a,b)=>b.length-a.length);
+const iconFor=n=>icons[n]||icons[exact.find(k=>k.length>3&&n.includes(k))]||"⌨️";
+let active="all",category="all",train=false;
 const $=id=>document.getElementById(id);
 function renderPrograms(){
  $('programs').innerHTML=`<button class="program ${active==='all'?'active':''}" data-id="all"><span class="picon">✦</span>Todos os programas</button>`+
- programs.filter(p=>$('suite').value==='all'||p.suite===$('suite').value).map(p=>`<button class="program ${active===p.id?'active':''}" data-id="${p.id}"><span class="picon">${p.icon}</span><span>${p.name}<small style="display:block;color:#8490a3;font-size:10px;font-weight:400">${p.suite}</small></span></button>`).join('');
+ programs.filter(p=>$('suite').value==='all'||p.suite===$('suite').value).map(p=>`<button class="program ${active===p.id?'active':''}" data-id="${p.id}"><span class="picon" style="background:${colors[p.id]};color:#fff">${p.icon}</span><span>${p.name}<small style="display:block;color:#8490a3;font-size:10px;font-weight:400">${p.suite}</small></span></button>`).join('');
  document.querySelectorAll('.program').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.id;category='all';render()}));
 }
 function render(){
@@ -161,16 +171,20 @@ function render(){
  $('heading').textContent=active==='all'?'Todos os programas':programs.find(p=>p.id===active)?.name;
  $('description').textContent=active==='all'?'Consulte comandos e atalhos dos programas disponíveis.':programs.find(p=>p.id===active)?.desc;
  const cats=[...new Set(data.filter(d=>(active==='all'||d[0]===active)&&(suite==='all'||programs.find(p=>p.id===d[0]).suite===suite)).map(d=>d[2]))].sort();
- $('categories').innerHTML=`<button class="chip ${category==='all'?'active':''}" data-cat="all">Todas as categorias</button>`+cats.map(c=>`<button class="chip ${category===c?'active':''}" data-cat="${c}">${c}</button>`).join('');
+ $('categories').innerHTML=`<button class="chip ${category==='all'?'active':''}" data-cat="all">Todas as categorias</button>`+cats.map(c=>`<button class="chip ${category===c?'active':''}" data-cat="${c}">${catIcons[c]||''} ${c}</button>`).join('');
  document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;render()}));
  $('stats').textContent=`${rows.length} item(ns) encontrado(s)`;
- $('results').innerHTML=rows.length?rows.map((d,i)=>`<article class="item"><div class="itemtop"><div><h3>${esc(d[3])}</h3><p>${esc(d[5])}</p></div><span class="tag">${d[1]}</span></div><div class="keys">${d[4].split(' + ').map(k=>`<span class="key">${esc(k)}</span>`).join('<span style="color:#98a2b3">+</span>')}</div><button class="copy" data-copy="${esc(d[4])}" style="float:right">Copiar</button></article>`).join(''):'<div class="empty">Nenhum comando encontrado. Tente outra palavra ou limpe os filtros.</div>';
+ const groups={};rows.forEach(d=>(groups[d[0]+'|'+d[2]]??=[]).push(d));
+ $('results').innerHTML=rows.length?Object.values(groups).map(g=>{const p=programs.find(x=>x.id===g[0][0]);
+  return `<h3 class="group" style="--c:${colors[p.id]}"><span class="gicon">${catIcons[g[0][2]]||'•'}</span>${p.name} · ${g[0][2]}<em>${g.length}</em></h3>`+g.map(d=>`<article class="item" style="--c:${colors[p.id]}"><div class="ico" aria-hidden="true">${iconFor(d[3])}</div><div class="body"><h4>${esc(d[3])}</h4><p>${esc(d[5])}</p><div class="foot"><div class="keys ${train?'hide':''}">${(d[1]==='Atalho'?d[4].split(' + '):[d[4]]).map(k=>`<span class="key">${esc(k)}</span>`).join('<span class="plus">+</span>')}</div><button class="copy" data-copy="${esc(d[4])}">Copiar</button></div></div></article>`).join('')}).join(''):'<div class="empty">🔍 Nenhum comando encontrado. Tente outra palavra ou limpe os filtros.</div>';
+ document.querySelectorAll('.keys').forEach(k=>k.addEventListener('click',()=>k.classList.remove('hide')));
  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copiado!'}catch(e){b.textContent='Selecione: '+b.dataset.copy}setTimeout(()=>b.textContent='Copiar',1500)}));
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('search').addEventListener('input',render);$('searchBtn').addEventListener('click',render);
 $('suite').addEventListener('change',()=>{active='all';category='all';render()});
 $('kind').addEventListener('change',render);
+$('train').addEventListener('click',()=>{train=!train;$('train').setAttribute('aria-pressed',train);$('train').textContent=train?'👀 Mostrar respostas':'🎓 Modo treino';render()});
 $('clear').addEventListener('click',()=>{$('search').value='';$('suite').value='all';$('kind').value='all';active='all';category='all';render()});
 render();
 </script>
